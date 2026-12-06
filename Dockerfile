@@ -3,7 +3,7 @@
 ###########################################
 # Stage 1 — composer dependencies (no-dev)
 ###########################################
-FROM composer:2@sha256:b6dcd72ca98fa19d0e5b8476de179859704891fad06dd9e0b96833d4c430a5fc AS vendor
+FROM composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
@@ -13,7 +13,7 @@ RUN composer dump-autoload --no-dev --optimize --classmap-authoritative
 ###########################################
 # Stage 1b — FrankenPHP + Souin (xcaddy)
 ###########################################
-FROM dunglas/frankenphp:1.13-builder-php8.5@sha256:6430fbce7a883edee38ed1781497272afff5c352e3bdb3996aec9dbf147324b2 AS caddy-builder
+FROM dunglas/frankenphp:1.14-builder-php8.5@sha256:7b5818748c8b4733fe2ea786712f9b712b81a6e5721fa2d879c3b04734d180ed AS caddy-builder
 
 COPY --from=caddy:builder /usr/bin/xcaddy /usr/bin/xcaddy
 
@@ -42,7 +42,7 @@ RUN CGO_CFLAGS=$(php-config --includes) \
 ###########################################
 # Stage 2 — runtime (FrankenPHP / PHP 8.5)
 ###########################################
-FROM dunglas/frankenphp:1.13-php8.5@sha256:73053ec45f0ad33c8e6f71f60ec3a11133899eecc73d7aa577b6d3a1ff5649c2 AS runtime
+FROM dunglas/frankenphp:1.14-php8.5@sha256:5d79780df5aabf790f6812481b2515a209a5a9a16d6a9515b7e727f3a1dc30f7 AS runtime
 
 # PHP extensions via the bundled mlocati/install-php-extensions helper —
 # it installs the required system libs and builds reliably (no -j race).
